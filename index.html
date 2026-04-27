@@ -337,6 +337,39 @@
       border-radius: 18px;
       white-space: nowrap;
       flex-shrink: 0;
+      position: relative;
+      cursor: pointer;
+      transition: transform .3s cubic-bezier(.22,1,.36,1),
+                  box-shadow .3s ease,
+                  background .3s ease,
+                  padding-bottom .3s cubic-bezier(.22,1,.36,1);
+    }
+    .mq-card:hover {
+      padding-bottom: 44px;
+      background: #fff;
+      box-shadow: 0 10px 30px rgba(0,0,0,.13), 0 2px 8px rgba(0,0,0,.05);
+      transform: translateY(-2px);
+      z-index: 10;
+    }
+    .mq-card::after {
+      content: '시승신청';
+      position: absolute;
+      left: 12px; right: 18px; bottom: 10px;
+      height: 26px; line-height: 26px;
+      text-align: center;
+      font-size: 12px; font-weight: 700; letter-spacing: -.01em;
+      color: #fff;
+      background: var(--brand);
+      border-radius: 999px;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity .2s ease .08s, transform .25s cubic-bezier(.22,1,.36,1) .08s;
+      pointer-events: none;
+      font-family: var(--font);
+    }
+    .mq-card:hover::after {
+      opacity: 1;
+      transform: translateY(0);
     }
     .mq-thumb {
       width: 58px; height: 48px;
@@ -351,11 +384,19 @@
       object-fit: cover;
       display: block;
       max-width: none;
+      transition: transform .4s cubic-bezier(.22,1,.36,1);
+    }
+    .mq-card:hover .mq-thumb img {
+      transform: scale(1.1);
     }
     .mq-info { display: flex; flex-direction: column; gap: 4px; }
     .mq-brand {
       font-size: 18px; font-weight: 700;
       color: #0A0A0B; line-height: 1;
+      transition: color .2s;
+    }
+    .mq-card:hover .mq-brand {
+      color: var(--brand);
     }
     .mq-model {
       font-size: 16px; font-weight: 600;
